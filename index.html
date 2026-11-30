@@ -196,7 +196,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* About & Education */
-.about-grid { display: grid; grid-template-columns: 1fr 230px; gap: 2.3rem; align-items: start; }
+.about-grid { display: grid; grid-template-columns: 1fr 248px; gap: 2.2rem; align-items: start; }
 .edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; margin-top: 1.35rem; }
 .card {
   background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: 1.05rem 1.2rem;
@@ -204,8 +204,11 @@ img { max-width: 100%; display: block; }
 .card h3 { font-family: var(--serif); font-size: 1.01rem; font-weight: 700; color: var(--ink); }
 .card .grade { font-size: 0.86rem; color: var(--navy); font-weight: 600; margin-top: 0.18rem; }
 .card p { font-size: 0.91rem; color: var(--text); margin-top: 0.45rem; line-height: 1.52; }
-.about-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 5px; border: 1px solid var(--line); }
-.about-photo figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+.about-photos { display: flex; flex-direction: column; gap: 1.1rem; }
+.about-photo img { width: 100%; aspect-ratio: 10/9; object-fit: cover; border-radius: 5px; border: 1px solid var(--line); }
+.about-photo img.pos-top { object-position: center 20%; }
+.about-photo img.pos-alps { object-position: center 62%; }
+.about-photo figcaption { font-size: 0.81rem; color: var(--muted); margin-top: 0.38rem; text-align: center; line-height: 1.38; }
 
 /* Projects */
 .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -251,14 +254,14 @@ img { max-width: 100%; display: block; }
   }
   .nav-links.open { display: flex; }
   .about-grid, .proj-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-photo { max-width: 230px; }
+  .about-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
 }
 @media (max-width: 640px) {
   .container { padding: 0 1.15rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .hero-photo { width: 112px; height: 112px; }
   .hero h1 { font-size: 1.9rem; }
-  .edu-grid { grid-template-columns: minmax(0, 1fr); }
+  .edu-grid, .about-photos { grid-template-columns: minmax(0, 1fr); }
   .timeline li, .skill-row { grid-template-columns: minmax(0, 1fr); gap: 0.18rem; }
   .btn-nav { display: none; }
 }
@@ -425,10 +428,16 @@ img { max-width: 100%; display: block; }
           </div>
         </div>
       </div>
-      <figure class="about-photo">
-        <img src="assets/alps.jpg" alt="Younes Mouhib above Trübsee in the Swiss Alps" loading="lazy">
-        <figcaption>Trübsee, Switzerland</figcaption>
-      </figure>
+      <div class="about-photos">
+        <figure class="about-photo">
+          <img class="pos-top" src="assets/thun_2022.jpg" alt="Younes Mouhib explaining mathematics at the chalkboard during Science Awareness Day in Thun" loading="lazy">
+          <figcaption>Science Awareness Day in Thun, April 2022</figcaption>
+        </figure>
+        <figure class="about-photo">
+          <img class="pos-alps" src="assets/alps.jpg" alt="Younes Mouhib resting in a hammock above Trübsee in the Swiss Alps" loading="lazy">
+          <figcaption>Trübsee, 2026 — strenuous alpine training</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
