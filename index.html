@@ -20,8 +20,8 @@
 <link rel="preload" as="image" href="assets/headshot.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -279,7 +279,7 @@ main#top {
 #background { content-visibility: auto; contain-intrinsic-size: auto 820px; }
 #projects   { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 #skills     { content-visibility: auto; contain-intrinsic-size: auto 580px; }
-#contact    { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+#contact    { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 
 /* Hero */
 .hero {
@@ -747,6 +747,58 @@ main#top {
 }
 
 /* Footer + Fano Miniature */
+.philosophy-colophon {
+  position: relative;
+  margin-top: 2.1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.7rem 1.2rem;
+}
+.philosophy-colophon::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 38px;
+  height: 1.5px;
+  background: var(--ochre);
+}
+.motto-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.motto-ar {
+  font-family: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.48rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #eee2c8;
+  color: color-mix(in oklab, var(--chalk) 80%, var(--ochre) 20%);
+  unicode-bidi: isolate;
+}
+.motto-en {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'SOFT' 50, 'WONK' 1;
+  font-size: 0.96rem;
+  color: var(--stone);
+  letter-spacing: 0.01em;
+}
+.motto-sep {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(230, 169, 77, 0.52);
+  transform: rotate(45deg) translateY(-2px);
+  flex: none;
+}
+
 .footer {
   position: relative;
   z-index: 2;
@@ -932,6 +984,8 @@ main#top {
   .t-date { text-align: left; }
   .btn-nav { display: none; }
   .forcing-ctl { right: 0.65rem; bottom: 0.65rem; width: 32px; height: 32px; opacity: 0.86; }
+  .philosophy-colophon { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .motto-sep { display: none; }
 }
 
 /* Windows Forced Colors / High Contrast Mode Compliance */
@@ -1309,6 +1363,13 @@ main#top {
       <a href="https://arxiv.org/a/mouhib_y_1" target="_blank" rel="noopener">arXiv</a>
       <a href="https://orcid.org/0009-0009-4338-4933" target="_blank" rel="noopener">ORCID</a>
     </div>
+    <p class="philosophy-colophon" aria-label="Alhamdulillah for the past, Bismillah for the present, Inshallah for the future">
+      <span class="motto-item"><span class="motto-ar" lang="ar" dir="rtl">الحمد لله</span><span class="motto-en">for the past</span></span>
+      <span class="motto-sep" aria-hidden="true"></span>
+      <span class="motto-item"><span class="motto-ar" lang="ar" dir="rtl">بسم الله</span><span class="motto-en">for the present</span></span>
+      <span class="motto-sep" aria-hidden="true"></span>
+      <span class="motto-item"><span class="motto-ar" lang="ar" dir="rtl">إن شاء الله</span><span class="motto-en">for the future</span></span>
+    </p>
   </div>
 </section>
 </main>
